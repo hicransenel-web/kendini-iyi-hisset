@@ -39,7 +39,7 @@ function cacheGet(key){try{const item=JSON.parse(localStorage.getItem(key)||"nul
 function cacheSet(key,data){try{localStorage.setItem(key,JSON.stringify({saved:Date.now(),data}))}catch(e){}}
 async function getJson(url,cacheKey){const cached=cacheKey&&cacheGet(cacheKey);if(cached)return cached;const response=await fetch(url);if(!response.ok)throw new Error("Veri servisine ulaşılamadı.");const data=await response.json();if(cacheKey)cacheSet(cacheKey,data);return data}
 function unwrap(value){return value&&value.data!==undefined?value.data:value}
-function fieldValue(row,names){for(const name of names){if(row&&row[name]!==undefined&&row[name]!==null)return row[name]}return ""}
+function fieldValue(row,names){if(!row)return "";for(const name of names){if(row[name]!==undefined&&row[name]!==null)return row[name]}const wanted=names.map(name=>String(name).toLowerCase());for(const [key,value] of Object.entries(row)){if(wanted.includes(String(key).toLowerCase())&&value!==undefined&&value!==null)return value}return ""}
 function formatDate(date){return new Intl.DateTimeFormat("tr-TR",{timeZone:"Europe/Istanbul",day:"numeric",month:"long",year:"numeric",weekday:"long"}).format(date)}
 function parseDateTime(date,time){return new Date(date+"T"+time+":00+03:00")}
 function formatRemaining(ms){if(ms<=0)return "00:00:00";const total=Math.floor(ms/1000);const h=Math.floor(total/3600);const m=Math.floor(total%3600/60);const s=total%60;return [h,m,s].map(v=>String(v).padStart(2,"0")).join(":")}
