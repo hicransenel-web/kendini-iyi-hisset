@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#6f4658">
-  <meta name="description" content="Kendini İyi Hisset Dualarla – dualar, Esmaül Hüsna ve zikir sayacı.">
+  <meta name="description" content="Kendini İyi Hisset Dualarla – dualar, Esmaül Hüsna, namaz vakitleri ve zikir sayacı.">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icon.svg">
@@ -41,10 +41,60 @@
     <section class="section">
       <div class="section-heading"><div><p class="eyebrow">KEŞFET</p><h2>Manevi yolculuğun</h2></div></div>
       <div class="feature-grid">
+        <a class="feature-card" href="#namaz-vakitleri"><span class="feature-icon">◷</span><strong>Namaz vakitleri</strong><small>Günlük vakitler ve sıradaki namaz</small></a>
+        <a class="feature-card" href="#ramazan"><span class="feature-icon">☾</span><strong>Ramazan imsakiyesi</strong><small>İmsak ve iftar saatleri</small></a>
         <a class="feature-card" href="#dualar"><span class="feature-icon">☾</span><strong>Dualar</strong><small>Gönlüne eşlik eden dualar</small></a>
         <a class="feature-card" href="#esma"><span class="feature-icon">✧</span><strong>Esmaül Hüsna</strong><small>Allah’ın güzel isimleri</small></a>
         <a class="feature-card" href="#zikir"><span class="feature-icon">◉</span><strong>Zikir sayacı</strong><small>Kendi zikrini takip et</small></a>
         <a class="feature-card" href="#kitaplar"><span class="feature-icon">▤</span><strong>E-kitaplar</strong><small>Manevi okumalar</small></a>
+      </div>
+    </section>
+
+    <section class="section" id="namaz-vakitleri">
+      <div class="section-heading"><div><p class="eyebrow">GÜNLÜK VAKİTLER</p><h2>Namaz vakitleri</h2></div><span class="soft-icon">☾</span></div>
+      <div class="prayer-card">
+        <div class="location-row">
+          <label for="provinceSelect">İl</label>
+          <select id="provinceSelect" class="location-select"><option value="9541">İstanbul</option></select>
+          <label for="districtSelect">İlçe</label>
+          <select id="districtSelect" class="location-select"><option value="9541">İstanbul</option></select>
+        </div>
+        <p class="prayer-date" id="prayerDate">Vakitler yükleniyor…</p>
+        <div class="next-prayer">
+          <span id="nextPrayerLabel">Sıradaki namaz</span>
+          <strong id="nextPrayerTime">--:--</strong>
+          <small id="nextPrayerCountdown">Vakit bilgisi bekleniyor</small>
+        </div>
+        <div class="prayer-grid" id="prayerTimesGrid" aria-live="polite">
+          <div class="prayer-time"><span>İmsak</span><strong>--:--</strong></div>
+          <div class="prayer-time"><span>Güneş</span><strong>--:--</strong></div>
+          <div class="prayer-time"><span>Öğle</span><strong>--:--</strong></div>
+          <div class="prayer-time"><span>İkindi</span><strong>--:--</strong></div>
+          <div class="prayer-time"><span>Akşam</span><strong>--:--</strong></div>
+          <div class="prayer-time"><span>Yatsı</span><strong>--:--</strong></div>
+        </div>
+        <p class="data-source" id="prayerSource">Vakitler internet bağlantısıyla güncellenir.</p>
+        <p class="status-message" id="prayerStatus" role="status"></p>
+      </div>
+    </section>
+
+    <section class="section" id="ramazan">
+      <div class="section-heading"><div><p class="eyebrow">BEREKETLİ GÜNLER</p><h2>Ramazan imsakiyesi</h2></div><span class="soft-icon">☾</span></div>
+      <div class="ramadan-card">
+        <p class="ramadan-intro">Seçtiğin ilin Ramazan ayına ait imsak ve iftar saatleri burada listelenecek.</p>
+        <div class="ramadan-highlight">
+          <span id="ramadanCountdownLabel">İftar vakti</span>
+          <strong id="iftarCountdown">--:--:--</strong>
+          <small id="ramadanToday">Ramazan takvimi hazırlanıyor…</small>
+        </div>
+        <div class="table-scroll">
+          <table class="ramadan-table">
+            <thead><tr><th>Tarih</th><th>Gün</th><th>İmsak</th><th>İftar</th></tr></thead>
+            <tbody id="ramadanRows"><tr><td colspan="4">Ramazan takvimi yükleniyor…</td></tr></tbody>
+          </table>
+        </div>
+        <p class="data-source">Kaynak: Saat Tarih (time.bumba.tr). Vakitler Diyanet hesaplama yöntemiyle hazırlanır; resmî vakitler için Diyanet takvimi esastır.</p>
+        <p class="status-message" id="ramadanStatus" role="status"></p>
       </div>
     </section>
 
@@ -83,6 +133,7 @@
 
   <nav class="bottom-nav" aria-label="Alt menü">
     <a href="./"><span>⌂</span>Ana sayfa</a>
+    <a href="#namaz-vakitleri"><span>◷</span>Vakitler</a>
     <a href="#dualar"><span>☾</span>Dualar</a>
     <a href="#zikir"><span>◉</span>Zikir</a>
     <a href="#kitaplar"><span>▤</span>Kitaplar</a>
