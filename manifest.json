@@ -1,0 +1,20 @@
+{
+  "name": "Kendini İyi Hisset Dualarla",
+  "short_name": "Kendini İyi Hisset",
+  "description": "Dualar, Esmaül Hüsna ve zikir sayacı.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbf8f7",
+  "theme_color": "#70495b",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
